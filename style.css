@@ -1,0 +1,342 @@
+/* Exercice 1 - Feuille de style
+   Le CSS gère la présentation : couleurs, tailles, espacements,
+   disposition. Il ne contient aucune logique. */
+
+/* 1. VARIABLES ET RESET */
+
+/* :root designe l'element <html>. On y declare des VARIABLES CSS
+   (custom properties) reutilisables partout : si on veut changer
+   la couleur principale, on ne la modifie qu'a un seul endroit. */
+:root {
+  --couleur-principale: #0e7a3d;   /* vert, rappel du drapeau ivoirien */
+  --couleur-secondaire: #f77f00;   /* orange */
+  --couleur-fond: #f4f6f4;         /* gris vert tres clair */
+  --couleur-carte-fond: #ffffff;   /* fond des panneaux */
+  --couleur-texte: #1f2937;        /* gris fonce presque noir */
+  --couleur-texte-doux: #6b7280;   /* gris moyen pour les textes secondaires */
+  --couleur-bordure: #d7ded7;
+  --couleur-danger: #b91c1c;
+  --rayon: 10px;                   /* arrondi des coins */
+  --ombre: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Le "reset" : chaque navigateur applique des marges par defaut
+   differentes. On les supprime pour partir d'une base identique.
+   box-sizing: border-box => width inclut padding et bordure,
+   ce qui rend les calculs de largeur beaucoup plus simples. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* font-family : liste de polices en cascade. Si la premiere
+     n'existe pas sur la machine, on passe a la suivante. */
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  line-height: 1.5;
+  /* min-height + flex column : permet de coller le footer en bas
+     meme quand la page est peu remplie */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2. EN-TETE ET PIED DE PAGE */
+
+.entete {
+  background: linear-gradient(135deg, var(--couleur-principale), #095c2e);
+  color: white;
+  text-align: center;
+  padding: 1.4rem 1rem;
+}
+
+.entete h1 {
+  font-size: 1.7rem;
+  letter-spacing: 0.5px;
+}
+
+.sous-titre {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  opacity: 0.92;
+}
+
+.pied-de-page {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--couleur-texte-doux);
+  padding: 0.8rem;
+  /* margin-top auto : dans le conteneur flex du body, ce footer
+     est pousse tout en bas de la page */
+  margin-top: auto;
+}
+
+.pied-de-page a {
+  color: var(--couleur-principale);
+}
+
+/* 3. ZONE DE CONTROLES (FORMULAIRE) */
+
+.controles {
+  /* display flex + flex-wrap : les champs se placent en ligne
+     et passent automatiquement a la ligne suivante quand
+     l'ecran devient trop etroit */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;            /* espace entre les champs */
+  align-items: flex-end;  /* aligne les bas des champs (boutons compris) */
+  background: var(--couleur-carte-fond);
+  margin: 1rem auto;
+  padding: 1rem;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  /* max-width identique a la zone principale : les bords sont alignes */
+  max-width: 1200px;
+  width: calc(100% - 2rem);  /* 1rem de marge de chaque cote */
+}
+
+/* Chaque champ = label au-dessus + input en dessous */
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  /* flex: 1 1 180px => le champ grandit et retrecit, avec une
+     largeur minimale souhaitee de 180px avant de passer en dessous */
+  flex: 1 1 180px;
+}
+
+.champ label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--couleur-texte-doux);
+}
+
+.champ input,
+.champ select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 6px;
+  font-size: 1rem;
+  background: white;
+  /* transition : anime le changement de couleur de bordure
+     au focus (100 ms), plus doux visuellement */
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+/* :focus = quand l'utilisateur clique dans le champ.
+   outline none supprime le cadre par defaut du navigateur,
+   MAIS on le remplace par une bordure coloree + halo
+   (il ne faut jamais supprimer l'indicateur de focus sans
+   le remplacer : sinon le site devient inutilisable au clavier) */
+.champ input:focus,
+.champ select:focus {
+  outline: none;
+  border-color: var(--couleur-principale);
+  box-shadow: 0 0 0 3px rgba(14, 122, 61, 0.15);
+}
+
+/* 5. BOUTONS */
+
+.btn {
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;   /* curseur main au survol : signale le clic */
+  transition: filter 0.15s, transform 0.1s;
+}
+
+.btn:hover {
+  filter: brightness(1.08);   /* eclaircit legerement au survol */
+}
+
+.btn:active {
+  transform: scale(0.97);     /* petit effet "enfonce" au clic */
+}
+
+.btn-primaire {
+  background-color: var(--couleur-secondaire);
+  color: white;
+}
+
+.btn-secondaire {
+  background-color: #e5e7eb;
+  color: var(--couleur-texte);
+}
+
+/* Le conteneur des boutons les met cote a cote */
+.champ.boutons {
+  flex-direction: row;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+/* 4. CARTE ET LISTE DES RESULTATS */
+
+.conteneur-principal {
+  display: flex;
+  gap: 1rem;
+  max-width: 1200px;
+  width: calc(100% - 2rem);
+  margin: 0 auto 1.5rem;
+  align-items: stretch;
+}
+
+/* LA CARTE DOIT AVOIR UNE HAUTEUR EXPLICITE.
+   Sans height, Leaflet affiche un rectangle de 0 pixel :
+   c'est l'erreur classique numero 1 avec Leaflet. */
+.carte {
+  flex: 2 1 0;               /* la carte prend environ 2/3 de la largeur */
+  height: 520px;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  z-index: 0;                /* evite que la carte passe au-dessus du header */
+}
+
+.panneau-resultats {
+  flex: 1 1 0;               /* la liste prend environ 1/3 */
+  background: var(--couleur-carte-fond);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  /* la hauteur maxi aligne le panneau sur celui de la carte */
+  max-height: 520px;
+}
+
+.panneau-resultats h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.compteur {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: white;
+  background: var(--couleur-principale);
+  border-radius: 999px;   /* grande valeur => forme de pilule */
+  padding: 0.15rem 0.6rem;
+}
+
+.liste-resultats {
+  list-style: none;   /* supprime les puces par defaut du <ul> */
+  overflow-y: auto;   /* barre de defilement verticale si la liste est longue */
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Un resultat = une "carte" cliquable */
+.liste-resultats li {
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 8px;
+  padding: 0.6rem 0.7rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.liste-resultats li:hover,
+.liste-resultats li.actif {
+  border-color: var(--couleur-principale);
+  background-color: #f0faf3;
+}
+
+.liste-resultats .nom-lieu {
+  font-weight: 700;
+  display: block;
+}
+
+.liste-resultats .infos-lieu {
+  font-size: 0.82rem;
+  color: var(--couleur-texte-doux);
+}
+
+/* Pastille coloree de la categorie (coloree en JavaScript) */
+.pastille-categorie {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  margin-right: 0.35rem;
+}
+
+/* MESSAGES */
+
+.message-vide,
+.message-erreur {
+  max-width: 1200px;
+  width: calc(100% - 2rem);
+  margin: 0.5rem auto;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.message-vide {
+  background: #fef3c7;        /* jaune pale */
+  color: #92400e;
+  border: 1px solid #fbbf24;
+}
+
+.message-erreur {
+  background: #fee2e2;        /* rouge pale */
+  color: var(--couleur-danger);
+  border: 1px solid #f87171;
+}
+
+/* 6. RESPONSIVE (petits ecrans) */
+
+/* @media : les regles a l'interieur ne s'appliquent QUE si
+   l'ecran fait 860 pixels de large ou moins (tablette, telephone).
+   C'est le principe du "responsive design". */
+@media (max-width: 860px) {
+  .conteneur-principal {
+    flex-direction: column;   /* carte au-dessus, liste en dessous */
+  }
+
+  .carte {
+    height: 380px;            /* carte un peu moins haute sur mobile */
+    width: 100%;
+  }
+
+  .panneau-resultats {
+    max-height: none;         /* la liste peut grandir librement */
+    width: 100%;
+  }
+
+  .champ.boutons {
+    flex-wrap: wrap;
+  }
+}
+/* MARQUEURS PERSONNALISES LEAFLET */
+
+/* Leaflet applique par defaut des styles sur divIcon ;
+   on neutralise le fond et la bordure pour n'afficher
+   que notre epingle coloree. */
+.marqueur-personnalise {
+  background: none;
+  border: none;
+}
+
+/* L'epingle : un cercle colore avec un liseret blanc et une ombre.
+   La couleur de fond est injectee en ligne par JavaScript
+   selon la categorie du lieu. */
+.epingle {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+}
