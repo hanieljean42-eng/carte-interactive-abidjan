@@ -3,76 +3,62 @@
 Projet JavaScript — Licence 2 MIAGE — Institut Universitaire d'Abidjan
 
 Application Web qui affiche sur une carte interactive (Leaflet + OpenStreetMap)
-des lieux utiles des communes de **Cocody** et **Yopougon** : établissements
+des lieux utiles des communes de Cocody et Yopougon : établissements
 d'enseignement, bibliothèques, centres de santé et gares.
 
-## Comment lancer le projet
 
-Le fichier `lieux.json` est chargé avec `fetch()`, qui **ne fonctionne pas**
-en double-cliquant sur `index.html` (protocole `file://` bloqué par les
-navigateurs). Il faut un **serveur HTTP local**. Au choix :
+COMMENT LANCER LE PROJET
 
-### Option A — Python (souvent déjà installé)
+Le fichier lieux.json est chargé avec fetch() qui ne fonctionne pas en
+double-cliquant sur index.html. Il faut un serveur HTTP local au choix :
 
-```bash
-cd exercice1-carte-abidjan
-python -m http.server 8000
-```
+Avec Python :
 
-Puis ouvrir dans le navigateur : <http://localhost:8000>
+    python -m http.server 8000
 
-### Option B — Node.js
+puis ouvrir http://localhost:8000 dans le navigateur
 
-```bash
-cd exercice1-carte-abidjan
-npx serve .
-```
+Avec Node.js :
 
-ou
+    npx serve .
 
-```bash
-npx http-server -p 8000
-```
+Avec VS Code :
 
-### Option C — VS Code
+installer l'extension Live Server puis clic droit sur index.html
+et choisir Open with Live Server
 
-Installer l'extension **Live Server**, clic droit sur `index.html` →
-*Open with Live Server*.
 
-## Fonctionnalités
+FONCTIONNALITÉS
 
-| Fonctionnalité | Détail |
-| --- | --- |
-| Carte interactive | centrée sur Abidjan, zoom et déplacement (Leaflet + tuiles OpenStreetMap, attribution visible) |
-| Marqueurs | un par lieu, colorés selon la catégorie ; au clic : nom, catégorie et commune |
-| Recherche par nom | instantanée, partielle, insensible à la casse |
-| Filtres combinés | commune + catégorie + texte libre cumulables |
-| Liste des résultats | synchronisée avec les marqueurs ; au clic : la carte se centre sur le lieu et ouvre sa fiche |
-| Réinitialisation | restaure tous les marqueurs, vide les filtres, remet la vue initiale |
-| Aucun résultat | message explicite + marqueurs retirés |
-| **Extension** « Autour de moi » | géolocalisation : lieux dans un rayon de 2 km ; recherche et filtres toujours utilisables si refus |
+- Carte interactive centrée sur Abidjan avec zoom et déplacement
+- Un marqueur par lieu avec nom catégorie et commune affichés au clic
+- Recherche par nom instantanée partielle et insensible à la casse
+- Filtres par commune et par catégorie combinables avec la recherche
+- Liste des résultats synchronisée avec les marqueurs de la carte
+- Clic sur un résultat qui centre la carte sur le lieu et ouvre sa fiche
+- Bouton réinitialiser qui vide les filtres et remet la vue initiale
+- Message explicite quand la recherche ne renvoie aucun lieu
 
-## Scénario de démonstration (celui du sujet)
 
-1. Choisir la commune **Yopougon**
-2. Choisir la catégorie **Santé**
-3. Taper `centre` dans la recherche
-4. → seul le *Centre Hospitalier Universitaire (CHU) de Yopougon* reste affiché,
-   sur la carte **et** dans la liste.
-5. Cliquer sur le résultat : la carte se centre sur le lieu et ouvre sa fiche.
+SCÉNARIO DE DÉMONSTRATION
 
-## Fichiers
+1. Choisir la commune Yopougon
+2. Choisir la catégorie Santé
+3. Taper centre dans la recherche
+4. Seul le CHU de Yopougon reste affiché sur la carte et dans la liste
+5. Cliquer sur le résultat pour centrer la carte et ouvrir la fiche du lieu
 
-| Fichier | Rôle |
-| --- | --- |
-| `index.html` | structure de la page (formulaire, conteneur carte, liste) |
-| `style.css` | présentation (couleurs, disposition, responsive) |
-| `app.js` | toute la logique (fetch, filtrage, événements, synchronisation) |
-| `lieux.json` | les 10 lieux : `id`, `nom`, `categorie`, `commune`, `latitude`, `longitude` |
 
-## Données
+FICHIERS
+
+- index.html : la structure de la page
+- style.css : la présentation
+- app.js : toute la logique de l'application
+- lieux.json : les 10 lieux avec id nom categorie commune latitude longitude
+
+
+DONNÉES
 
 Les coordonnées GPS ont été relevées sur OpenStreetMap. Pour ajouter ou
-corriger un lieu, modifier uniquement `lieux.json` : les listes déroulantes
-des filtres (communes et catégories) sont générées automatiquement à partir
-des données.
+corriger un lieu il suffit de modifier lieux.json car les listes déroulantes
+des filtres sont générées automatiquement à partir des données.

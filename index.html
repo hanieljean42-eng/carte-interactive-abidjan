@@ -1,22 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <!--
-       EXERCICE 1 - Carte interactive des lieux utiles a Abidjan
-       Licence 2 MIAGE - JavaScript et jQuery
-       Le HTML joue le role de SQUELETTE de la page :
-       il decrit les elements (titre, formulaire, carte, liste)
-       mais ne contient AUCUNE logique. Toute la logique est
-       dans app.js et toute la presentation dans style.css.
-       -->
   <meta charset="UTF-8" />
-  <!-- meta viewport : indispensable pour que la page s'adapte
-       aux ecrans de telephone (responsive) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lieux utiles à Abidjan — Carte interactive</title>
 
-  <!-- Feuille de style de Leaflet (la bibliotheque de cartes).
-       Sans elle, la carte s'affiche cassee : tuiles mal alignees. -->
+  <!-- Feuille de style de leaflet pour que la carte s'affiche correctement -->
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -24,13 +13,11 @@
     crossorigin=""
   />
 
-  <!-- Notre propre feuille de style, chargee APRES celle de Leaflet
-       pour pouvoir redefinir certains styles si besoin. -->
+  <!-- Feuille de style du projet -->
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-  <!-- EN-TETE DE LA PAGE -->
   <header class="entete">
     <h1>Lieux utiles à Abidjan</h1>
     <p class="sous-titre">
@@ -39,15 +26,7 @@
     </p>
   </header>
 
-  <!-- ZONE DE RECHERCHE ET FILTRES
-       Le formulaire regroupe les 4 controles :
-       1. la recherche par nom (champ texte)
-       2. le filtre par commune (liste deroulante)
-       3. le filtre par categorie (liste deroulante)
-       4. les boutons d'action (reinitialiser, autour de moi)
-       On utilise des <label> relies aux champs par l'attribut "for" :
-       c'est important pour l'accessibilite (lecteurs d'ecran) et
-       cliquer sur le label active le champ. -->
+  <!-- Formulaire de recherche avec les deux filtres combinables -->
   <form id="formulaire-recherche" class="controles" autocomplete="off">
 
     <div class="champ">
@@ -62,8 +41,7 @@
     <div class="champ">
       <label for="select-commune">Commune</label>
       <select id="select-commune">
-        <!-- Les options sont generees automatiquement par app.js
-             a partir des donnees du fichier lieux.json -->
+        <!-- Options ajoutées par javascript à partir des données -->
         <option value="">Toutes les communes</option>
       </select>
     </div>
@@ -76,45 +54,33 @@
     </div>
 
     <div class="champ boutons">
-      <!-- type="button" (et pas "submit") : on ne veut PAS que le
-           navigateur recharge la page, tout est gere en JavaScript -->
       <button type="button" id="btn-reinitialiser" class="btn btn-secondaire">
         Réinitialiser
-      </button>
-      <!-- Extension facultative : geolocalisation -->
-      <button type="button" id="btn-autour-de-moi" class="btn btn-primaire">
-        Autour de moi
       </button>
     </div>
   </form>
 
-  <!-- Message affiche quand la recherche ne renvoie aucun lieu.
-       L'attribut "hidden" le cache par defaut ; JavaScript
-       l'affiche ou le masque selon les resultats. -->
+  <!-- Message affiché par javascript quand la recherche ne renvoie rien -->
   <p id="message-aucun-resultat" class="message-vide" hidden>
     Aucun lieu ne correspond à votre recherche. Essayez d'autres mots-clés
     ou élargissez les filtres.
   </p>
 
-  <!-- Message d'erreur si le fichier JSON ne peut pas etre charge -->
-  <p id="message-erreur" class="message-erreur" hidden></p>
+  <!-- Message affiché par javascript si le fichier json ne charge pas -->
+  <p id="message-erreur" class="message-erreur" hidden>
+    Impossible de charger le fichier lieux.json. Vérifiez que le projet est
+    lancé avec un serveur HTTP local (voir README.md).
+  </p>
 
-  <!-- ZONE PRINCIPALE : CARTE + LISTE
-       Deux panneaux cote a cote sur grand ecran, l'un au-dessus
-       de l'autre sur telephone (grace au CSS responsive). -->
+  <!-- Zone principale avec la carte à gauche et la liste à droite -->
   <main class="conteneur-principal">
 
-    <!-- Le conteneur de la carte Leaflet. Il DOIT avoir une hauteur
-         (definie dans style.css), sinon la carte est invisible. -->
+    <!-- Conteneur de la carte leaflet qui doit avoir une hauteur en css -->
     <div id="carte" class="carte" aria-label="Carte interactive d'Abidjan"></div>
 
-    <!-- La liste des resultats, synchronisee avec les marqueurs -->
+    <!-- Liste des résultats synchronisée avec les marqueurs -->
     <aside class="panneau-resultats" aria-label="Liste des résultats">
-      <h2>
-        Résultats
-        <span id="compteur-resultats" class="compteur">0 lieu</span>
-      </h2>
-      <!-- <ul> = liste a puces. Les <li> sont crees par JavaScript. -->
+      <h2>Résultats</h2>
       <ul id="liste-resultats" class="liste-resultats"></ul>
     </aside>
   </main>
@@ -129,12 +95,7 @@
     </p>
   </footer>
 
-  <!-- SCRIPTS
-       Les scripts sont places EN FIN DE BODY (et pas dans <head>)
-       pour que le HTML soit entierement charge avant que le
-       JavaScript ne cherche les elements (getElementById...).
-       1. D'abord la bibliotheque Leaflet (elle cree l'objet global "L")
-       2. Ensuite notre script, qui utilise "L" -->
+  <!-- Bibliothèque leaflet chargée avant le script du projet -->
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
