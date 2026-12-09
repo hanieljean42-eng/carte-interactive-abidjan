@@ -5,15 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lieux utiles à Abidjan — Carte interactive</title>
 
-  <!-- Feuille de style de leaflet pour que la carte s'affiche correctement -->
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-
-  <!-- Feuille de style du projet -->
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -26,7 +23,6 @@
     </p>
   </header>
 
-  <!-- Formulaire de recherche avec les deux filtres combinables -->
   <form id="formulaire-recherche" class="controles" autocomplete="off">
 
     <div class="champ">
@@ -41,7 +37,6 @@
     <div class="champ">
       <label for="select-commune">Commune</label>
       <select id="select-commune">
-        <!-- Options ajoutées par javascript à partir des données -->
         <option value="">Toutes les communes</option>
       </select>
     </div>
@@ -60,27 +55,24 @@
     </div>
   </form>
 
-  <!-- Message affiché par javascript quand la recherche ne renvoie rien -->
   <p id="message-aucun-resultat" class="message-vide" hidden>
     Aucun lieu ne correspond à votre recherche. Essayez d'autres mots-clés
     ou élargissez les filtres.
   </p>
 
-  <!-- Message affiché par javascript si le fichier json ne charge pas -->
   <p id="message-erreur" class="message-erreur" hidden>
     Impossible de charger le fichier lieux.json. Vérifiez que le projet est
     lancé avec un serveur HTTP local (voir README.md).
   </p>
 
-  <!-- Zone principale avec la carte à gauche et la liste à droite -->
   <main class="conteneur-principal">
-
-    <!-- Conteneur de la carte leaflet qui doit avoir une hauteur en css -->
     <div id="carte" class="carte" aria-label="Carte interactive d'Abidjan"></div>
 
-    <!-- Liste des résultats synchronisée avec les marqueurs -->
     <aside class="panneau-resultats" aria-label="Liste des résultats">
-      <h2>Résultats</h2>
+      <h2>
+        Résultats
+        <span id="compteur-resultats" class="compteur">0 lieu</span>
+      </h2>
       <ul id="liste-resultats" class="liste-resultats"></ul>
     </aside>
   </main>
@@ -95,7 +87,6 @@
     </p>
   </footer>
 
-  <!-- Bibliothèque leaflet chargée avant le script du projet -->
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="

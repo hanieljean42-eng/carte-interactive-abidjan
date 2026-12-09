@@ -1,4 +1,3 @@
-/* Variables de couleurs réutilisables dans toute la page */
 :root {
   --couleur-principale: #0e7a3d;
   --couleur-fond: #f4f6f4;
@@ -11,7 +10,6 @@
   --ombre: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-/* Supprime les marges par défaut des navigateurs */
 *,
 *::before,
 *::after {
@@ -20,24 +18,64 @@
   padding: 0;
 }
 
+@keyframes descendre {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fondre {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes grandir {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 body {
   font-family: "Segoe UI", Arial, Helvetica, sans-serif;
   background-color: var(--couleur-fond);
   color: var(--couleur-texte);
   line-height: 1.5;
-  /* Colle le pied de page en bas même si la page est peu remplie */
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
-
-/* En-tête et pied de page */
 
 .entete {
   background: linear-gradient(135deg, var(--couleur-principale), #095c2e);
   color: white;
   text-align: center;
   padding: 1.4rem 1rem;
+  animation: descendre 0.5s ease both;
 }
 
 .entete h1 {
@@ -49,6 +87,7 @@ body {
   margin-top: 0.3rem;
   font-size: 0.95rem;
   opacity: 0.92;
+  animation: fondre 0.8s ease 0.2s both;
 }
 
 .pied-de-page {
@@ -63,10 +102,7 @@ body {
   color: var(--couleur-principale);
 }
 
-/* Formulaire de recherche et filtres */
-
 .controles {
-  /* Les champs se placent en ligne et passent à la ligne si besoin */
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
@@ -78,9 +114,9 @@ body {
   box-shadow: var(--ombre);
   max-width: 1200px;
   width: calc(100% - 2rem);
+  animation: apparaitre 0.5s ease 0.15s both;
 }
 
-/* Un champ est un label au-dessus de sa zone de saisie */
 .champ {
   display: flex;
   flex-direction: column;
@@ -101,18 +137,16 @@ body {
   border-radius: 6px;
   font-size: 1rem;
   background: white;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
-/* Bordure verte quand on clique dans un champ */
 .champ input:focus,
 .champ select:focus {
   outline: none;
   border-color: var(--couleur-principale);
   box-shadow: 0 0 0 3px rgba(14, 122, 61, 0.15);
+  transform: translateY(-1px);
 }
-
-/* Boutons */
 
 .btn {
   padding: 0.55rem 1.1rem;
@@ -121,15 +155,17 @@ body {
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  transition: filter 0.15s, transform 0.1s;
+  transition: filter 0.15s, transform 0.15s, box-shadow 0.15s;
 }
 
 .btn:hover {
   filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 .btn:active {
-  transform: scale(0.97);
+  transform: scale(0.95);
 }
 
 .btn-secondaire {
@@ -143,8 +179,6 @@ body {
   align-items: flex-end;
 }
 
-/* Carte et liste des résultats */
-
 .conteneur-principal {
   display: flex;
   gap: 1rem;
@@ -154,13 +188,17 @@ body {
   align-items: stretch;
 }
 
-/* La carte doit avoir une hauteur sinon elle reste invisible */
 .carte {
   flex: 2 1 0;
   height: 520px;
   border-radius: var(--rayon);
   box-shadow: var(--ombre);
   z-index: 0;
+  animation: apparaitre 0.5s ease 0.3s both;
+}
+
+.leaflet-marker-icon {
+  animation: grandir 0.35s ease both;
 }
 
 .panneau-resultats {
@@ -172,11 +210,25 @@ body {
   display: flex;
   flex-direction: column;
   max-height: 520px;
+  animation: apparaitre 0.5s ease 0.4s both;
 }
 
 .panneau-resultats h2 {
   font-size: 1.1rem;
   margin-bottom: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.compteur {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: white;
+  background: var(--couleur-principale);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  transition: transform 0.2s;
 }
 
 .liste-resultats {
@@ -187,18 +239,20 @@ body {
   gap: 0.5rem;
 }
 
-/* Un résultat est une carte cliquable */
 .liste-resultats li {
   border: 1px solid var(--couleur-bordure);
   border-radius: 8px;
   padding: 0.6rem 0.7rem;
   cursor: pointer;
-  transition: border-color 0.15s, background-color 0.15s;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  animation: apparaitre 0.35s ease both;
 }
 
 .liste-resultats li:hover {
   border-color: var(--couleur-principale);
   background-color: #f0faf3;
+  transform: translateX(4px);
+  box-shadow: 0 2px 8px rgba(14, 122, 61, 0.12);
 }
 
 .liste-resultats .nom-lieu {
@@ -211,8 +265,6 @@ body {
   color: var(--couleur-texte-doux);
 }
 
-/* Messages */
-
 .message-vide,
 .message-erreur {
   max-width: 1200px;
@@ -222,6 +274,7 @@ body {
   border-radius: 8px;
   text-align: center;
   font-weight: 600;
+  animation: apparaitre 0.3s ease both;
 }
 
 .message-vide {
@@ -236,13 +289,15 @@ body {
   border: 1px solid #f87171;
 }
 
-/* Adaptation aux petits écrans */
+.leaflet-popup-content-wrapper {
+  animation: grandir 0.25s ease both;
+}
+
 @media (max-width: 860px) {
   .conteneur-principal {
     flex-direction: column;
   }
 
-  /* Flex none annule le flex basis qui empêcherait la hauteur de s'appliquer */
   .carte {
     flex: none;
     height: 380px;
