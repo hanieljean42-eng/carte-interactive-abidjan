@@ -55,10 +55,17 @@ SCÉNARIO DE DÉMONSTRATION
 
 FICHIERS
 
-- index.html : la structure de la page
+- index.html : la structure de la page et toute la logique javascript
 - style.css : la présentation
-- app.js : toute la logique de l'application
 - lieux.json : les 10 lieux avec id nom categorie commune latitude longitude
+
+
+NOTE SUR LA STRUCTURE
+
+Le javascript est intégré directement dans la page html car les
+messageries bloquent les fichiers js envoyés en pièce jointe pour des
+raisons de sécurité. Cette intégration ne change rien au fonctionnement
+de l'application.
 
 
 DONNÉES
