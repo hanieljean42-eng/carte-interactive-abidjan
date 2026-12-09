@@ -11,62 +11,64 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-  <header class="entete">
-    <h1>Lieux utiles à Abidjan</h1>
-    <p class="sous-titre">
-      Établissements d'enseignement, bibliothèques, centres de santé et gares
-      des communes de <strong>Cocody</strong> et <strong>Yopougon</strong>
-    </p>
-  </header>
+  <div class="application">
 
-  <form id="formulaire-recherche" class="controles" autocomplete="off">
+    <div id="carte" class="carte" aria-label="Carte interactive d'Abidjan"></div>
 
-    <div class="champ">
-      <label for="champ-recherche">Rechercher un lieu</label>
-      <input
-        type="search"
-        id="champ-recherche"
-        placeholder="Ex : université, centre, gare…"
-      />
-    </div>
+    <header class="entete-flottant">
+      <div class="logo">IA</div>
+      <div>
+        <h1>Lieux utiles à Abidjan</h1>
+        <p>Cocody · Yopougon</p>
+      </div>
+    </header>
 
-    <div class="champ">
-      <label for="select-commune">Commune</label>
-      <select id="select-commune">
-        <option value="">Toutes les communes</option>
-      </select>
-    </div>
+    <form id="formulaire-recherche" class="panneau-recherche" autocomplete="off">
+      <div class="champ">
+        <label for="champ-recherche">Rechercher un lieu</label>
+        <div class="champ-icone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            id="champ-recherche"
+            placeholder="Université, centre, gare…"
+          />
+        </div>
+      </div>
 
-    <div class="champ">
-      <label for="select-categorie">Catégorie</label>
-      <select id="select-categorie">
-        <option value="">Toutes les catégories</option>
-      </select>
-    </div>
+      <div class="ligne-selects">
+        <div class="champ">
+          <label for="select-commune">Commune</label>
+          <select id="select-commune">
+            <option value="">Toutes</option>
+          </select>
+        </div>
 
-    <div class="champ boutons">
-      <button type="button" id="btn-reinitialiser" class="btn btn-secondaire">
+        <div class="champ">
+          <label for="select-categorie">Catégorie</label>
+          <select id="select-categorie">
+            <option value="">Toutes</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" id="btn-reinitialiser" class="btn-reinitialiser">
         Réinitialiser
       </button>
-    </div>
-  </form>
-
-  <p id="message-aucun-resultat" class="message-vide" hidden>
-    Aucun lieu ne correspond à votre recherche. Essayez d'autres mots-clés
-    ou élargissez les filtres.
-  </p>
-
-  <p id="message-erreur" class="message-erreur" hidden>
-    Impossible de charger le fichier lieux.json. Vérifiez que le projet est
-    lancé avec un serveur HTTP local (voir README.md).
-  </p>
-
-  <main class="conteneur-principal">
-    <div id="carte" class="carte" aria-label="Carte interactive d'Abidjan"></div>
+    </form>
 
     <aside class="panneau-resultats" aria-label="Liste des résultats">
       <h2>
@@ -75,23 +77,47 @@
       </h2>
       <ul id="liste-resultats" class="liste-resultats"></ul>
     </aside>
-  </main>
 
-  <footer class="pied-de-page">
-    <p>
-      Projet JavaScript — Licence 2 MIAGE — Institut Universitaire d'Abidjan<br />
-      Données cartographiques ©
-      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
-        contributeurs OpenStreetMap
-      </a>
+    <button
+      type="button"
+      id="btn-ma-position"
+      class="fab-position"
+      title="Ma position"
+      aria-label="Centrer sur ma position"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3" />
+        <circle cx="12" cy="12" r="8" stroke-dasharray="2 3" />
+        <path d="M12 1v3M12 20v3M1 12h3M20 12h3" />
+      </svg>
+    </button>
+
+    <div id="info-itineraire" class="info-itineraire" hidden>
+      <span class="icone-itineraire">🧭</span>
+      <span id="texte-itineraire"></span>
+      <button type="button" id="btn-effacer-itineraire" aria-label="Effacer l'itinéraire">×</button>
+    </div>
+
+    <p id="message-aucun-resultat" class="message-flottant message-vide" hidden>
+      Aucun lieu ne correspond à votre recherche.
     </p>
-  </footer>
+
+    <p id="message-erreur" class="message-flottant message-erreur" hidden>
+      Impossible de charger le fichier lieux.json. Vérifiez que le projet est
+      lancé avec un serveur HTTP local (voir README.md).
+    </p>
+
+    <footer class="attribution-projet">
+      Projet JavaScript — Licence 2 MIAGE — IUA
+    </footer>
+  </div>
 
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
