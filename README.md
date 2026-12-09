@@ -38,6 +38,10 @@ FONCTIONNALITÉS
 - Clic sur un résultat qui centre la carte sur le lieu et ouvre sa fiche
 - Bouton réinitialiser qui vide les filtres et remet la vue initiale
 - Message explicite quand la recherche ne renvoie aucun lieu
+- Itinéraire en voiture depuis la position de l'utilisateur vers n'importe quel lieu
+- Géolocalisation avec marqueur de position et tracé du chemin sur la carte
+- Distance et durée du trajet affichées avec possibilité d'effacer l'itinéraire
+- Interface moderne avec panneaux flottants translucides et marqueurs colorés par catégorie
 
 
 SCÉNARIO DE DÉMONSTRATION
